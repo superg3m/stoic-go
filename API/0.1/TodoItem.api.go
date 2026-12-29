@@ -1,8 +1,6 @@
 package API
 
 import (
-	"fmt"
-
 	"github.com/superg3m/stoic-go/Core/Router"
 	"github.com/superg3m/stoic-go/inc/TodoItem"
 )
@@ -52,7 +50,7 @@ func updateTodoItem(request *Router.StoicRequest, response *Router.StoicResponse
 		return
 	}
 
-	response.SetData(fmt.Sprintf("TodoItem updated successfully"))
+	response.SetData("TodoItem updated successfully")
 }
 
 func deleteTodoItem(request *Router.StoicRequest, response *Router.StoicResponse) {
@@ -71,7 +69,7 @@ func deleteTodoItem(request *Router.StoicRequest, response *Router.StoicResponse
 		return
 	}
 
-	response.SetData(fmt.Sprintf("TodoItem deleted successfully"))
+	response.SetData("TodoItem deleted successfully")
 }
 
 func init() {
