@@ -85,7 +85,19 @@ func update{{ .TableName }}(request *Router.StoicRequest, response *Router.Stoic
 		return
 	}
 
-    {{- range .ColumnsWithoutAutoIncrement }}
+    {{- range .PrimaryKeys }}
+    {{- if eq .Type "string" }}
+    entity.{{ .Name }} = request.GetStringParam("{{ .Name }}")
+    {{- else if eq .Type "int" }}
+    entity.{{ .Name }} = request.GetIntParam("{{ .Name }}")
+    {{- else if eq .Type "bool" }}
+    entity.{{ .Name }} = request.GetBoolParam("{{ .Name }}")
+    {{- else if eq .Type "float" }}
+    entity.{{ .Name }} = request.GetFloatParam("{{ .Name }}")
+    {{- end }}
+    {{- end }}
+
+    {{- range .UniqueKeys }}
     {{- if eq .Type "string" }}
     entity.{{ .Name }} = request.GetStringParam("{{ .Name }}")
     {{- else if eq .Type "int" }}
