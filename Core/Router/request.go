@@ -83,36 +83,47 @@ func (r *StoicRequest) HasAll(args ...string) bool {
 			return false
 		}
 	}
+
 	return true
 }
 
 func (r *StoicRequest) GetStringParam(name string) string {
-	return r.GetParamMap()[name].(string)
+	v, ok := r.GetParamMap()[name]
+	Utility.AssertMsg(ok, fmt.Sprintf("Failed to get Param: %s", name))
+
+	return Utility.CastAny[string](v)
 }
 
 func (r *StoicRequest) GetIntParam(name string) int {
-	return Utility.CastAny[int](r.GetParamMap()[name])
+	v, ok := r.GetParamMap()[name]
+	Utility.AssertMsg(ok, fmt.Sprintf("Failed to get Param: %s", name))
+
+	return Utility.CastAny[int](v)
 }
 
 func (r *StoicRequest) GetBoolParam(name string) bool {
-	return Utility.CastAny[bool](r.GetParamMap()[name])
+	v, ok := r.GetParamMap()[name]
+	Utility.AssertMsg(ok, fmt.Sprintf("Failed to get Param: %s", name))
+
+	return Utility.CastAny[bool](v)
 }
 
 func (r *StoicRequest) GetFloatParam(name string) float64 {
-	return Utility.CastAny[float64](r.GetParamMap()[name])
+	v, ok := r.GetParamMap()[name]
+	Utility.AssertMsg(ok, fmt.Sprintf("Failed to get Param: %s", name))
+
+	return Utility.CastAny[float64](v)
 }
 
 func (r *StoicRequest) GetJsonParam(name string, target any) {
-	paramMap := r.GetParamMap()
-
-	value, exists := paramMap[name]
-	Utility.Assert(exists)
+	value, ok := r.GetParamMap()[name]
+	Utility.AssertMsg(ok, fmt.Sprintf("Failed to get Param: %s", name))
 
 	jsonData, err := json.Marshal(value)
-	Utility.AssertOnErrorMsg(err, fmt.Sprintf("failed to marshal parameter %q: %s", name, err))
+	Utility.AssertOnErrorMsg(err, fmt.Sprintf("failed to marshal parameter %s: %s", name, err))
 
-	err2 := json.Unmarshal(jsonData, target)
-	Utility.AssertOnErrorMsg(err2, fmt.Sprintf("failed to unmarshal parameter %q into target type: %s", name, err2))
+	err = json.Unmarshal(jsonData, target)
+	Utility.AssertOnErrorMsg(err, fmt.Sprintf("failed to unmarshal parameter %s into target type: %s", name, err))
 }
 
 func readRequestBody(r *StoicRequest) []byte {

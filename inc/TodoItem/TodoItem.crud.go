@@ -47,7 +47,7 @@ func (model *TodoItem) SetCache() {
 }
 
 func (model *TodoItem) GetCacheDiff() []string {
-	if cache.DB == nil {
+	if cache == nil {
 		cache = New()
 	}
 

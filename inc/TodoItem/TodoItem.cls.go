@@ -1,16 +1,14 @@
 package TodoItem
 
 import (
-	"github.com/jmoiron/sqlx"
 	"github.com/superg3m/stoic-go/Core/ORM"
 )
 
 type TodoItem struct {
-	DB      *sqlx.DB `json:"-"`
-	ID      int      `db:"ID" json:"ID"`
-	OwnerID int      `db:"OwnerID" json:"OwnerID"`
-	Message string   `db:"Message" json:"Message"`
-	Status  int      `db:"Status" json:"Status"`
+	ID      int    `db:"ID" json:"ID"`
+	OwnerID int    `db:"OwnerID" json:"OwnerID"`
+	Message string `db:"Message" json:"Message"`
+	Status  int    `db:"Status" json:"Status"`
 }
 
 var DatabaseName = "stoic"
@@ -18,7 +16,6 @@ var DatabaseName = "stoic"
 func New() *TodoItem {
 	ret := new(TodoItem)
 
-	ret.DB = ORM.GetInstance(DatabaseName)
 	ret.ID = 0
 	ret.OwnerID = 0
 	ret.Message = ""
@@ -38,10 +35,10 @@ func FromID(ID int) (*TodoItem, []string) {
 	return ret, nil
 }
 
-func AllFromFromID(ownerID int) ([]*TodoItem, error) {
-	sql := `SELECT * FROM TodoItem Where OwnerID = ?`
-	todos, err := ORM.FetchAll[*TodoItem](sql, ownerID)
-	return todos, err
+func AllFromOwnerID(OwnerID int) ([]*TodoItem, []string) {
+	sql := "SELECT * FROM TodoItem WHERE OwnerID = ?"
+	todos, errors := ORM.FetchAll[*TodoItem](sql, OwnerID)
+	return todos, errors
 }
 
 func init() {

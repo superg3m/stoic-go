@@ -1,8 +1,6 @@
 package API
 
 import (
-	"fmt"
-
 	"github.com/superg3m/stoic-go/Core/Router"
 	"github.com/superg3m/stoic-go/inc/TodoItem"
 )
@@ -19,25 +17,25 @@ func createTodoItem(request *Router.StoicRequest, response *Router.StoicResponse
 		return
 	}
 
-	response.SetData(fmt.Sprintf("TodoItem created successfully"))
+	response.SetData(entity)
 }
 
 func getTodoItems(request *Router.StoicRequest, response *Router.StoicResponse) {
-	ownerID := request.GetIntParam("OwnerID")
+	OwnerID := request.GetIntParam("OwnerID")
 
-	todos, err := TodoItem.AllFromFromID(ownerID)
-	if err != nil {
-		response.AddError(err.Error())
+	entity, errors := TodoItem.AllFromOwnerID(OwnerID)
+	if errors != nil {
+		response.AddErrors(errors, "Failed to get TodoItem")
 		return
 	}
 
-	response.SetData(todos)
+	response.SetData(entity)
 }
 
 func updateTodoItem(request *Router.StoicRequest, response *Router.StoicResponse) {
-	OwnerID := request.GetIntParam("ID")
+	ID := request.GetIntParam("ID")
 
-	entity, errors := TodoItem.FromID(OwnerID)
+	entity, errors := TodoItem.FromID(ID)
 	if errors != nil {
 		response.AddErrors(errors, "Failed to get TodoItem")
 		return
@@ -51,7 +49,7 @@ func updateTodoItem(request *Router.StoicRequest, response *Router.StoicResponse
 		return
 	}
 
-	response.SetData(fmt.Sprintf("TodoItem updated successfully"))
+	response.SetData("TodoItem updated successfully")
 }
 
 func deleteTodoItem(request *Router.StoicRequest, response *Router.StoicResponse) {
@@ -69,18 +67,18 @@ func deleteTodoItem(request *Router.StoicRequest, response *Router.StoicResponse
 		return
 	}
 
-	response.SetData(fmt.Sprintf("TodoItem deleted successfully"))
+	response.SetData("TodoItem deleted successfully")
 }
 
 func init() {
 	Router.RegisterApiEndpoint("TodoItem", createTodoItem, "POST",
-		Router.MiddlewareValidParams("OwnerID", "Mes sage", "Status"),
+		Router.MiddlewareValidParams("OwnerID", "Message", "Status"),
 	)
 	Router.RegisterApiEndpoint("TodoItem", getTodoItems, "GET",
 		Router.MiddlewareValidParams("OwnerID"),
 	)
 	Router.RegisterApiEndpoint("TodoItem", updateTodoItem, "PATCH",
-		Router.MiddlewareValidParams("ID", "OwnerID", "Message", "Status"),
+		Router.MiddlewareValidParams("ID", "Message", "Status"),
 	)
 	Router.RegisterApiEndpoint("TodoItem", deleteTodoItem, "DELETE",
 		Router.MiddlewareValidParams("ID"),

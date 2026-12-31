@@ -75,14 +75,14 @@ func FromEmail(email string) (*User, []string) {
 	return user, nil
 }
 
-func AllFromEmail(email string) ([]*User, error) {
+func AllFromEmail(email string) ([]*User, []string) {
 	if !Utility.ValidEmail(email) {
-		return nil, ERROR_INVALID_EMAIL
+		return nil, []string{ERROR_INVALID_EMAIL.Error()}
 	}
 
 	sql := "SELECT * FROM User WHERE email = ?"
-	users, err := ORM.FetchAll[*User](sql, email)
-	return users, err
+	users, errors := ORM.FetchAll[*User](sql, email)
+	return users, errors
 }
 
 func GetUserList() (string, error) {
@@ -97,7 +97,7 @@ func GetUserList() (string, error) {
 	admins, err := ORM.FetchAll[*User](sql)
 	if err != nil {
 		fmt.Printf("Error getting admins: %s\n", err)
-		return "", fmt.Errorf("getExcludedUserList: %w", err)
+		return "", fmt.Errorf("getExcludedUserList: %s", err)
 	}
 
 	var ret []string

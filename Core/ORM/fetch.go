@@ -4,7 +4,7 @@ import (
 	"github.com/superg3m/stoic-go/Core/Utility"
 )
 
-func Fetch[T InterfaceCRUD](sql string, bindParams ...any) (T, error) {
+func Fetch[T InterfaceCRUD](sql string, bindParams ...any) (T, []string) {
 	var temp T
 	db := getDatabase(temp)
 	dest := Utility.NewUnderlyingType[T]()
@@ -12,12 +12,13 @@ func Fetch[T InterfaceCRUD](sql string, bindParams ...any) (T, error) {
 	err := db.Get(dest, sql, bindParams...)
 	if err != nil {
 		dest.SetCache()
+		return dest, []string{err.Error()}
 	}
 
-	return dest, err
+	return dest, nil
 }
 
-func FetchAll[T InterfaceCRUD](sql string, bindParams ...any) ([]T, error) {
+func FetchAll[T InterfaceCRUD](sql string, bindParams ...any) ([]T, []string) {
 	var temp T
 	db := getDatabase(temp)
 
@@ -27,7 +28,9 @@ func FetchAll[T InterfaceCRUD](sql string, bindParams ...any) ([]T, error) {
 		for _, result := range results {
 			result.SetCache()
 		}
+
+		return nil, []string{err.Error()}
 	}
 
-	return results, err
+	return results, nil
 }

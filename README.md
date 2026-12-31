@@ -8,11 +8,11 @@ Stoic-Go is a modular project designed for handling backend services, database m
 - **Command-line Tools (`cmd/bin`)**:  
   - **StoicMigration**: Manages database migrations.
     - Build: `cd ./cmd/src/StoicMigration ; go build -o StoicMigration.exe ; move ./StoicMigration.exe ../../bin/StoicMigration.exe ; cd ../../..`
-    - Usage: `./cmd/bin/StoicMigration.exe`
+    - Usage: `./cmd/bin/StoicMigration.exe <dbName> <up|down>`
 
   - **StoicModelBuilder**: Builds models dynamically.
     - Build: `cd ./cmd/src/StoicModelBuilder ; go build -o StoicModelBuilder.exe ; move ./StoicModelBuilder.exe ../../bin/StoicModelBuilder.exe ; cd ../../..`
-    - Usage: `./cmd/bin/StoicModelBuilder.exe`
+    - Usage: `./cmd/bin/StoicModelBuilder.exe <dbName> <table>`
 
   - **wgo**: Hot recompilation tool for Go code.  
     - Build: `cd ./cmd/src/wgo-main ; go build -o wgo.exe ; move ./wgo.exe ../../bin/wgo.exe ; cd ../../..`

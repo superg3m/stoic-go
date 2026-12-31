@@ -73,6 +73,7 @@ async function onChangeTodo(event){
 }
 
 async function tryUpdate(todo, status) {
+  console.log(todo)
   try {
     todo.Status = status;
     await fetch("http://localhost:8080/TodoItem", {
@@ -84,7 +85,7 @@ async function tryUpdate(todo, status) {
       body: JSON.stringify(todo)
     })
 
-  } catch(e){
+  } catch(e) {
     console.error(e)
   }
 }

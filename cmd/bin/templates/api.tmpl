@@ -33,7 +33,7 @@ func create{{ .TableName }}(request *Router.StoicRequest, response *Router.Stoic
         return
     }
 
-	response.SetData(fmt.Sprintf("{{ .TableName }} created successfully"))
+	response.SetData("{{ .TableName }} created successfully")
 }
 
 func get{{ .TableName }}(request *Router.StoicRequest, response *Router.StoicResponse) {
@@ -65,33 +65,33 @@ func get{{ .TableName }}(request *Router.StoicRequest, response *Router.StoicRes
 func update{{ .TableName }}(request *Router.StoicRequest, response *Router.StoicResponse) {
     {{- range .PrimaryKeys }}
     {{- if eq .Type "string" }}
-    entity.{{ .Name }} = request.GetStringParam("{{ .Name }}")
+    {{ .Name }} := request.GetStringParam("{{ .Name }}")
     {{- else if eq .Type "int" }}
-    entity.{{ .Name }} = request.GetIntParam("{{ .Name }}")
+    {{ .Name }} := request.GetIntParam("{{ .Name }}")
     {{- else if eq .Type "bool" }}
-    entity.{{ .Name }} = request.GetBoolParam("{{ .Name }}")
+    {{ .Name }} := request.GetBoolParam("{{ .Name }}")
     {{- else if eq .Type "float" }}
-    entity.{{ .Name }} = request.GetFloatParam("{{ .Name }}")
+    {{ .Name }} := request.GetFloatParam("{{ .Name }}")
     {{- else if eq .Type "time.Time" }}
-    entity.{{ .Name }}, _ = time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}"))
+    {{ .Name }}, _ := time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}"))
     {{- else if eq .Type "*time.Time" }}
-    entity.{{ .Name }}, _ = Utility.NewTime(time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}")))
+    {{ .Name }}, _ := Utility.NewTime(time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}")))
     {{- end }}
     {{- end }}
 
     {{- range .UniqueKeys }}
     {{- if eq .Type "string" }}
-    entity.{{ .Name }} = request.GetStringParam("{{ .Name }}")
+    {{ .Name }} := request.GetStringParam("{{ .Name }}")
     {{- else if eq .Type "int" }}
-    entity.{{ .Name }} = request.GetIntParam("{{ .Name }}")
+    {{ .Name }} := request.GetIntParam("{{ .Name }}")
     {{- else if eq .Type "bool" }}
-    entity.{{ .Name }} = request.GetBoolParam("{{ .Name }}")
+    {{ .Name }} := request.GetBoolParam("{{ .Name }}")
     {{- else if eq .Type "float" }}
-    entity.{{ .Name }} = request.GetFloatParam("{{ .Name }}")
+    {{ .Name }} := request.GetFloatParam("{{ .Name }}")
     {{- else if eq .Type "time.Time" }}
-    entity.{{ .Name }}, _ = time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}"))
+    {{ .Name }}, _ := time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}"))
     {{- else if eq .Type "*time.Time" }}
-    entity.{{ .Name }}, _ = Utility.NewTime(time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}")))
+    {{ .Name }}, _ := Utility.NewTime(time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}")))
     {{- end }}
     {{- end }}
 
@@ -123,7 +123,7 @@ func update{{ .TableName }}(request *Router.StoicRequest, response *Router.Stoic
 	    return
 	}
 
-	response.SetData(fmt.Sprintf("{{ .TableName }} updated successfully"))
+	response.SetData("{{ .TableName }} updated successfully")
 }
 
 func delete{{ .TableName }}(request *Router.StoicRequest, response *Router.StoicResponse) {
@@ -155,7 +155,7 @@ func delete{{ .TableName }}(request *Router.StoicRequest, response *Router.Stoic
 	    return
 	}
 
-	response.SetData(fmt.Sprintf("{{ .TableName }} deleted successfully"))
+	response.SetData("{{ .TableName }} deleted successfully")
 }
 
 func init() {

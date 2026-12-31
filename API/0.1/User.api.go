@@ -131,7 +131,6 @@ func createUser(request *Router.StoicRequest, response *Router.StoicResponse) {
 
 func getUser(request *Router.StoicRequest, response *Router.StoicResponse) {
 	id := request.GetIntParam("ID")
-
 	user, errors := User.FromID(id)
 	if errors != nil {
 		response.AddErrors(errors, "Failed to get user from ID")
