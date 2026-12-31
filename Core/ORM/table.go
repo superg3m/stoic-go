@@ -1,6 +1,9 @@
 package ORM
 
 import (
+	"reflect"
+
+	"github.com/jmoiron/sqlx"
 	"github.com/superg3m/stoic-go/Core/Utility"
 )
 
@@ -10,16 +13,19 @@ var tempTableName string
 var tempTypes map[string]string
 var tempAutoIncrementFound bool
 var globalTable map[string]MemberAttributeMap // Key: TableName
+var globalTypeDatabaseNameMap map[reflect.Type]string
 
 func init() {
 	globalTable = make(map[string]MemberAttributeMap)
+	globalTypeDatabaseNameMap = make(map[reflect.Type]string)
 	tempAutoIncrementFound = false
 }
 
-func RegisterTableName(table InterfaceCRUD) {
+func RegisterTableName(table InterfaceCRUD, databaseName string) {
 	stackModel := Utility.DereferencePointer(table)
 	tempTableName = Utility.GetTypeName(stackModel)
 	tempTypes = Utility.GetStructMemberTypes(stackModel, excludeList...)
+	globalTypeDatabaseNameMap[reflect.TypeOf(table)] = databaseName
 }
 
 func RegisterTableColumn(memberName string, columnName string, flags ...ORM_FLAG) {
@@ -54,4 +60,9 @@ func GetAttributes(tableName string) map[string]Attribute {
 	attributes, exists := globalTable[tableName]
 	Utility.Assert(exists)
 	return attributes
+}
+
+func getDatabase(table InterfaceCRUD) *sqlx.DB {
+	t := reflect.TypeOf(table)
+	return GetInstance(globalTypeDatabaseNameMap[t])
 }

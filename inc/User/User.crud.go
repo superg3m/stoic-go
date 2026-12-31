@@ -1,8 +1,9 @@
 package User
 
 import (
-	"github.com/superg3m/stoic-go/Core/Utility"
 	"reflect"
+
+	"github.com/superg3m/stoic-go/Core/Utility"
 
 	"github.com/superg3m/stoic-go/Core/ORM"
 )
@@ -62,19 +63,19 @@ func (u *User) CanDelete() []string {
 }
 
 func (u *User) Create() ORM.CrudReturn {
-	return ORM.Create(u, u.DB)
+	return ORM.Create(u)
 }
 
 func (u *User) Read() ORM.CrudReturn {
-	return ORM.Read(u, u.DB)
+	return ORM.Read(u)
 }
 
 func (u *User) Update() ORM.CrudReturn {
-	return ORM.Update(u, u.DB)
+	return ORM.Update(u)
 }
 
 func (u *User) Delete() ORM.CrudReturn {
-	return ORM.Delete(u, u.DB)
+	return ORM.Delete(u)
 }
 
 func (u *User) SetCache() {

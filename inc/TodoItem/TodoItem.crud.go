@@ -1,40 +1,45 @@
 package TodoItem
 
 import (
-	"github.com/superg3m/stoic-go/Core/ORM"
 	"reflect"
+
+	"github.com/superg3m/stoic-go/Core/ORM"
 )
 
 func (model *TodoItem) CanCreate() []string {
-	return nil
+	var errors []string = nil
+	return errors
 }
 
 func (model *TodoItem) CanRead() []string {
-	return nil
+	var errors []string = nil
+	return errors
 }
 
 func (model *TodoItem) CanUpdate() []string {
-	return nil
+	var errors []string = nil
+	return errors
 }
 
 func (model *TodoItem) CanDelete() []string {
-	return nil
+	var errors []string = nil
+	return errors
 }
 
 func (model *TodoItem) Create() ORM.CrudReturn {
-	return ORM.Create(model, model.DB)
+	return ORM.Create(model)
 }
 
 func (model *TodoItem) Read() ORM.CrudReturn {
-	return ORM.Read(model, model.DB)
+	return ORM.Read(model)
 }
 
 func (model *TodoItem) Update() ORM.CrudReturn {
-	return ORM.Update(model, model.DB)
+	return ORM.Update(model)
 }
 
 func (model *TodoItem) Delete() ORM.CrudReturn {
-	return ORM.Delete(model, model.DB)
+	return ORM.Delete(model)
 }
 
 func (model *TodoItem) SetCache() {
@@ -50,14 +55,14 @@ func (model *TodoItem) GetCacheDiff() []string {
 
 	v1 := reflect.ValueOf(*model)
 	v2 := reflect.ValueOf(*cache)
-	userType := v1.Type()
+	t := v1.Type()
 
 	for i := 0; i < v1.NumField(); i++ {
 		f1 := v1.Field(i)
 		f2 := v2.Field(i)
 
 		if !reflect.DeepEqual(f1.Interface(), f2.Interface()) {
-			mismatchedFields = append(mismatchedFields, userType.Field(i).Name)
+			mismatchedFields = append(mismatchedFields, t.Field(i).Name)
 		}
 	}
 
@@ -65,4 +70,4 @@ func (model *TodoItem) GetCacheDiff() []string {
 }
 
 var _ ORM.InterfaceCRUD = &TodoItem{}
-var cache *TodoItem = new(TodoItem)
+var cache = new(TodoItem)

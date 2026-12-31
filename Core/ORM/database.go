@@ -16,7 +16,9 @@ import (
 // postgres
 // sql_lite
 
-func CreateRecord(db *sqlx.DB, payload ModelPayload) (sql.Result, error) {
+func CreateRecord(payload ModelPayload) (sql.Result, error) {
+	db := getDatabase(payload.Model)
+
 	placeholders := make([]string, len(payload.ColumnNames))
 	for i := range placeholders {
 		placeholders[i] = "?"
@@ -51,14 +53,14 @@ func CreateRecord(db *sqlx.DB, payload ModelPayload) (sql.Result, error) {
 	return result, nil
 }
 
-func ReadRecord[T InterfaceCRUD](db *sqlx.DB, payload ModelPayload, model T) error {
+func ReadRecord[T InterfaceCRUD](payload ModelPayload, model T) error {
 	pKeyQuery, uniqueQueries, _ := buildSQLReadQueries(payload)
 
 	{
 		allMatch := true
 		for i, pointer := range payload.UniquePointers {
 			query := uniqueQueries[i]
-			temp, err := Fetch[T](db, query, pointer)
+			temp, err := Fetch[T](query, pointer)
 			if err != nil {
 				allMatch = false
 			}
@@ -73,7 +75,7 @@ func ReadRecord[T InterfaceCRUD](db *sqlx.DB, payload ModelPayload, model T) err
 	// ----------------------------------------------------------
 
 	{
-		temp, err := Fetch[T](db, pKeyQuery, payload.PrimaryKeyPointers...)
+		temp, err := Fetch[T](pKeyQuery, payload.PrimaryKeyPointers...)
 		if err == nil {
 			Utility.Copy(temp, model, excludeList...)
 			return nil
@@ -85,7 +87,9 @@ func ReadRecord[T InterfaceCRUD](db *sqlx.DB, payload ModelPayload, model T) err
 	return errors.New("failed to fetch record")
 }
 
-func UpdateRecord(db *sqlx.DB, payload ModelPayload) (sql.Result, error) {
+func UpdateRecord(payload ModelPayload) (sql.Result, error) {
+	db := getDatabase(payload.Model)
+
 	keyColumns := getColumnNames(payload.TableName, payload.PrimaryKeyMemberNames)
 	updateFields := payload.ColumnNames
 	updateValues := payload.Values
@@ -115,7 +119,9 @@ func UpdateRecord(db *sqlx.DB, payload ModelPayload) (sql.Result, error) {
 	return result, nil
 }
 
-func DeleteRecord(db *sqlx.DB, payload ModelPayload) (sql.Result, error) {
+func DeleteRecord(payload ModelPayload) (sql.Result, error) {
+	db := getDatabase(payload.Model)
+
 	var conditions []string
 	primaryKeyColumns := getColumnNames(payload.TableName, payload.PrimaryKeyMemberNames)
 

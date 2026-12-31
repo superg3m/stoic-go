@@ -1,11 +1,12 @@
 package ORM
 
 import (
-	"github.com/jmoiron/sqlx"
 	"github.com/superg3m/stoic-go/Core/Utility"
 )
 
-func Fetch[T InterfaceCRUD](db *sqlx.DB, sql string, bindParams ...any) (T, error) {
+func Fetch[T InterfaceCRUD](sql string, bindParams ...any) (T, error) {
+	var temp T
+	db := getDatabase(temp)
 	dest := Utility.NewUnderlyingType[T]()
 
 	err := db.Get(dest, sql, bindParams...)
@@ -16,9 +17,11 @@ func Fetch[T InterfaceCRUD](db *sqlx.DB, sql string, bindParams ...any) (T, erro
 	return dest, err
 }
 
-func FetchAll[T InterfaceCRUD](db *sqlx.DB, sql string, bindParams ...any) ([]T, error) {
-	var results []T
+func FetchAll[T InterfaceCRUD](sql string, bindParams ...any) ([]T, error) {
+	var temp T
+	db := getDatabase(temp)
 
+	var results []T
 	err := db.Select(&results, sql, bindParams...)
 	if err != nil {
 		for _, result := range results {

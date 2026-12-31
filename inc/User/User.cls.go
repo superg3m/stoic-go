@@ -81,9 +81,8 @@ func AllFromEmail(email string) ([]*User, error) {
 	}
 
 	sql := "SELECT * FROM User WHERE email = ?"
-	users, _ := ORM.FetchAll[*User](ORM.GetInstance(DatabaseName), sql, email)
-
-	return users, nil
+	users, err := ORM.FetchAll[*User](sql, email)
+	return users, err
 }
 
 func GetUserList() (string, error) {
@@ -95,7 +94,7 @@ func GetUserList() (string, error) {
 	WHERE UserRole.ID IS NOT NULL
 	`
 
-	admins, err := ORM.FetchAll[*User](ORM.GetInstance(DatabaseName), sql)
+	admins, err := ORM.FetchAll[*User](sql)
 	if err != nil {
 		fmt.Printf("Error getting admins: %s\n", err)
 		return "", fmt.Errorf("getExcludedUserList: %w", err)
@@ -112,7 +111,7 @@ func GetUserList() (string, error) {
 
 // Register ORM metadata
 func init() {
-	ORM.RegisterTableName(&User{})
+	ORM.RegisterTableName(&User{}, DatabaseName)
 	ORM.RegisterTableColumn("ID", "ID", ORM.KEY, ORM.AUTO_INCREMENT)
 	ORM.RegisterTableColumn("Email", "Email", ORM.UPDATABLE, ORM.UNIQUE)
 	ORM.RegisterTableColumn("EmailConfirmed", "EmailConfirmed", ORM.UPDATABLE)

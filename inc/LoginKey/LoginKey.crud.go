@@ -23,19 +23,19 @@ func (model *LoginKey) CanDelete() []string {
 }
 
 func (model *LoginKey) Create() ORM.CrudReturn {
-	return ORM.Create(model, model.DB)
+	return ORM.Create(model)
 }
 
 func (model *LoginKey) Read() ORM.CrudReturn {
-	return ORM.Read(model, model.DB)
+	return ORM.Read(model)
 }
 
 func (model *LoginKey) Update() ORM.CrudReturn {
-	return ORM.Update(model, model.DB)
+	return ORM.Update(model)
 }
 
 func (model *LoginKey) Delete() ORM.CrudReturn {
-	return ORM.Delete(model, model.DB)
+	return ORM.Delete(model)
 }
 
 func (model *LoginKey) SetCache() {

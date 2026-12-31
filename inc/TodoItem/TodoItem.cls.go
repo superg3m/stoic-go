@@ -6,12 +6,11 @@ import (
 )
 
 type TodoItem struct {
-	DB *sqlx.DB `json:"-"`
-
-	ID      int    `db:"ID"      json:"ID"`
-	OwnerID int    `db:"OwnerID" json:"OwnerID"`
-	Message string `db:"Message" json:"Message"`
-	Status  int    `db:"Status"  json:"Status"`
+	DB      *sqlx.DB `json:"-"`
+	ID      int      `db:"ID" json:"ID"`
+	OwnerID int      `db:"OwnerID" json:"OwnerID"`
+	Message string   `db:"Message" json:"Message"`
+	Status  int      `db:"Status" json:"Status"`
 }
 
 var DatabaseName = "stoic"
@@ -23,7 +22,7 @@ func New() *TodoItem {
 	ret.ID = 0
 	ret.OwnerID = 0
 	ret.Message = ""
-	ret.Status = -1
+	ret.Status = 0
 
 	return ret
 }
@@ -39,15 +38,15 @@ func FromID(ID int) (*TodoItem, []string) {
 	return ret, nil
 }
 
-func AllFromOwnerID(OwnerID int) ([]*TodoItem, error) {
-	sql := "SELECT * From TodoItem WHERE OwnerID = ?"
-	todos, err := ORM.FetchAll[*TodoItem](ORM.GetInstance(DatabaseName), sql, OwnerID)
+func AllFromFromID(ownerID int) ([]*TodoItem, error) {
+	sql := `SELECT * FROM TodoItem Where OwnerID = ?`
+	todos, err := ORM.FetchAll[*TodoItem](sql, ownerID)
 	return todos, err
 }
 
 func init() {
-	ORM.RegisterTableName(&TodoItem{})
-	ORM.RegisterTableColumn("ID", "ID", ORM.AUTO_INCREMENT|ORM.KEY)
+	ORM.RegisterTableName(&TodoItem{}, DatabaseName)
+	ORM.RegisterTableColumn("ID", "ID", ORM.KEY|ORM.AUTO_INCREMENT)
 	ORM.RegisterTableColumn("OwnerID", "OwnerID")
 	ORM.RegisterTableColumn("Message", "Message", ORM.UPDATABLE)
 	ORM.RegisterTableColumn("Status", "Status", ORM.UPDATABLE)

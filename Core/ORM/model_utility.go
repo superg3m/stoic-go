@@ -1,12 +1,14 @@
 package ORM
 
 import (
-	"github.com/superg3m/stoic-go/Core/Utility"
 	"reflect"
 	"time"
+
+	"github.com/superg3m/stoic-go/Core/Utility"
 )
 
 type ModelPayload struct {
+	Model     InterfaceCRUD
 	TableName string
 
 	PrimaryKeyMemberNames []string
@@ -72,6 +74,7 @@ func getModelPayload[T InterfaceCRUD](model T) ModelPayload {
 	}
 
 	return ModelPayload{
+		Model:     model,
 		TableName: tableName,
 
 		MemberNames:           memberNames,

@@ -62,7 +62,7 @@ func FromUserID_Provider(UserID int, Provider LoginKeyProvider) (*LoginKey, []st
 }
 
 func init() {
-	ORM.RegisterTableName(&LoginKey{})
+	ORM.RegisterTableName(&LoginKey{}, DatabaseName)
 	ORM.RegisterTableColumn("UserID", "UserID", ORM.KEY)
 	ORM.RegisterTableColumn("Provider", "Provider", ORM.KEY)
 	ORM.RegisterTableColumn("Key", "Key", ORM.UPDATABLE)

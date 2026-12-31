@@ -1,7 +1,6 @@
 package ORM
 
 import (
-	"github.com/jmoiron/sqlx"
 	"slices"
 
 	"github.com/superg3m/stoic-go/Core/Utility"
@@ -24,7 +23,7 @@ type InterfaceCRUD interface {
 
 var excludeList = []string{"DB"}
 
-func Create[T InterfaceCRUD](model T, db *sqlx.DB) CrudReturn {
+func Create[T InterfaceCRUD](model T) CrudReturn {
 	ret := CreateCRUD()
 
 	errors := model.CanCreate()
@@ -36,7 +35,7 @@ func Create[T InterfaceCRUD](model T, db *sqlx.DB) CrudReturn {
 	payload := getModelPayload(model)
 	hasAutoIncrement := createValidate(payload)
 
-	result, err := CreateRecord(db, payload)
+	result, err := CreateRecord(payload)
 	if err != nil {
 		ret.AddError(err.Error())
 		return ret
@@ -52,7 +51,7 @@ func Create[T InterfaceCRUD](model T, db *sqlx.DB) CrudReturn {
 	return ret
 }
 
-func Read[T InterfaceCRUD](model T, db *sqlx.DB) CrudReturn {
+func Read[T InterfaceCRUD](model T) CrudReturn {
 	ret := CreateCRUD()
 
 	errors := model.CanRead()
@@ -63,7 +62,7 @@ func Read[T InterfaceCRUD](model T, db *sqlx.DB) CrudReturn {
 
 	payload := getModelPayload(model)
 
-	err := ReadRecord(db, payload, model)
+	err := ReadRecord(payload, model)
 	if err != nil {
 		ret.AddError(err.Error())
 		return ret
@@ -74,7 +73,7 @@ func Read[T InterfaceCRUD](model T, db *sqlx.DB) CrudReturn {
 	return ret
 }
 
-func Update[T InterfaceCRUD](model T, db *sqlx.DB) CrudReturn {
+func Update[T InterfaceCRUD](model T) CrudReturn {
 	ret := CreateCRUD()
 
 	errors := model.CanUpdate()
@@ -86,7 +85,7 @@ func Update[T InterfaceCRUD](model T, db *sqlx.DB) CrudReturn {
 	payload := getModelPayload(model)
 	updateValidate(payload, model)
 
-	_, err := UpdateRecord(db, payload)
+	_, err := UpdateRecord(payload)
 	if err != nil {
 		ret.AddError(err.Error())
 		return ret
@@ -97,7 +96,7 @@ func Update[T InterfaceCRUD](model T, db *sqlx.DB) CrudReturn {
 	return ret
 }
 
-func Delete[T InterfaceCRUD](model T, db *sqlx.DB) CrudReturn {
+func Delete[T InterfaceCRUD](model T) CrudReturn {
 	ret := CreateCRUD()
 
 	errors := model.CanDelete()
@@ -106,14 +105,14 @@ func Delete[T InterfaceCRUD](model T, db *sqlx.DB) CrudReturn {
 		return ret
 	}
 
-	read := Read(model, db)
+	read := Read(model)
 	if read.IsBad() {
 		ret.AddErrors(ret.GetErrors(), "Failed to delete")
 		return ret
 	}
 
 	payload := getModelPayload(model)
-	_, err := DeleteRecord(db, payload)
+	_, err := DeleteRecord(payload)
 	if err != nil {
 		ret.AddError(err.Error())
 		return ret
