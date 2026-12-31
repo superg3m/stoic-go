@@ -1,7 +1,6 @@
 package LoginKey
 
 import (
-	"github.com/jmoiron/sqlx"
 	"github.com/superg3m/stoic-go/Core/ORM"
 	"github.com/superg3m/stoic-go/Core/Utility"
 )
@@ -28,19 +27,14 @@ func getProvider(value int) LoginKeyProvider {
 }
 
 type LoginKey struct {
-	DB *sqlx.DB `json:"-"`
-
 	UserID   int              `db:"UserID"   json:"UserID"`
 	Provider LoginKeyProvider `db:"Provider" json:"Provider"`
 	Key      string           `db:"Key"      json:"Key"`
 }
 
-var DatabaseName = "stoic"
-
 func New() *LoginKey {
 	ret := new(LoginKey)
 
-	ret.DB = ORM.GetInstance(DatabaseName)
 	ret.UserID = 0
 	ret.Provider = 0
 	ret.Key = ""
@@ -62,7 +56,7 @@ func FromUserID_Provider(UserID int, Provider LoginKeyProvider) (*LoginKey, []st
 }
 
 func init() {
-	ORM.RegisterTableName(&LoginKey{}, DatabaseName)
+	ORM.RegisterTableName(&LoginKey{}, "stoic")
 	ORM.RegisterTableColumn("UserID", "UserID", ORM.KEY)
 	ORM.RegisterTableColumn("Provider", "Provider", ORM.KEY)
 	ORM.RegisterTableColumn("Key", "Key", ORM.UPDATABLE)

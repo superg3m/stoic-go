@@ -50,7 +50,7 @@ func updateTodoItem(request *Router.StoicRequest, response *Router.StoicResponse
 		return
 	}
 
-	response.SetData("TodoItem updated successfully")
+	response.SetData(entity)
 }
 
 func deleteTodoItem(request *Router.StoicRequest, response *Router.StoicResponse) {

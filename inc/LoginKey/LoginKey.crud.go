@@ -43,7 +43,7 @@ func (model *LoginKey) SetCache() {
 }
 
 func (model *LoginKey) GetCacheDiff() []string {
-	if cache.DB == nil {
+	if cache == nil {
 		cache = New()
 	}
 

@@ -83,7 +83,7 @@ func (u *User) SetCache() {
 }
 
 func (u *User) GetCacheDiff() []string {
-	if cache.DB == nil {
+	if cache == nil {
 		cache = New()
 	}
 

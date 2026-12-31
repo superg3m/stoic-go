@@ -8,7 +8,6 @@ import (
 
 	"github.com/superg3m/stoic-go/Core/Utility"
 
-	"github.com/jmoiron/sqlx"
 	"github.com/superg3m/stoic-go/Core/ORM"
 )
 
@@ -18,8 +17,6 @@ var (
 )
 
 type User struct {
-	DB *sqlx.DB `json:"-"`
-
 	ID             int        `db:"ID"             json:"ID"`
 	Email          string     `db:"Email"          json:"Email"`
 	EmailConfirmed bool       `db:"EmailConfirmed" json:"EmailConfirmed"`
@@ -32,12 +29,8 @@ type CookieData struct {
 	ID int `json:"ID"`
 }
 
-var DatabaseName = "stoic"
-
 func New() *User {
 	user := new(User)
-
-	user.DB = ORM.GetInstance(DatabaseName)
 
 	user.ID = 0
 	user.Email = ""
@@ -111,7 +104,7 @@ func GetUserList() (string, error) {
 
 // Register ORM metadata
 func init() {
-	ORM.RegisterTableName(&User{}, DatabaseName)
+	ORM.RegisterTableName(&User{}, "stoic")
 	ORM.RegisterTableColumn("ID", "ID", ORM.KEY, ORM.AUTO_INCREMENT)
 	ORM.RegisterTableColumn("Email", "Email", ORM.UPDATABLE, ORM.UNIQUE)
 	ORM.RegisterTableColumn("EmailConfirmed", "EmailConfirmed", ORM.UPDATABLE)
