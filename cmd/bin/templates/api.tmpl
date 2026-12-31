@@ -1,7 +1,6 @@
 package API
 
 import (
-    "fmt"
 	"github.com/superg3m/stoic-go/Core/Router"
 	"github.com/superg3m/stoic-go/inc/{{ .TableName }}"
     {{- if .RequireTimeInclude }}
@@ -33,7 +32,7 @@ func create{{ .TableName }}(request *Router.StoicRequest, response *Router.Stoic
         return
     }
 
-	response.SetData("{{ .TableName }} created successfully")
+	response.SetData(entity)
 }
 
 func get{{ .TableName }}(request *Router.StoicRequest, response *Router.StoicResponse) {
@@ -116,14 +115,13 @@ func update{{ .TableName }}(request *Router.StoicRequest, response *Router.Stoic
     entity.{{ .Name }}, _ = Utility.NewTime(time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}")))
     {{- end }}
     {{- end }}
-
 	update := entity.Update()
 	if update.IsBad() {
     	response.AddErrors(update.GetErrors(), "Failed to update {{ .TableName }}")
 	    return
 	}
 
-	response.SetData("{{ .TableName }} updated successfully")
+	response.SetData(entity)
 }
 
 func delete{{ .TableName }}(request *Router.StoicRequest, response *Router.StoicResponse) {

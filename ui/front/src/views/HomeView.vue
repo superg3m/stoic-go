@@ -36,6 +36,10 @@ const addTodo = async () => {
       body: JSON.stringify(todoRequest)
     });
 
+    if (!response.ok) {
+      console.warn("Response failed!")
+    }
+
     const jsonRes = await response.json();
     newID = jsonRes.ID
   } catch (e) {

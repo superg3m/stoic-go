@@ -41,6 +41,7 @@ func updateTodoItem(request *Router.StoicRequest, response *Router.StoicResponse
 		return
 	}
 
+	entity.OwnerID = request.GetIntParam("OwnerID")
 	entity.Message = request.GetStringParam("Message")
 	entity.Status = request.GetIntParam("Status")
 	update := entity.Update()
@@ -78,7 +79,7 @@ func init() {
 		Router.MiddlewareValidParams("OwnerID"),
 	)
 	Router.RegisterApiEndpoint("TodoItem", updateTodoItem, "PATCH",
-		Router.MiddlewareValidParams("ID", "Message", "Status"),
+		Router.MiddlewareValidParams("ID", "OwnerID", "Message", "Status"),
 	)
 	Router.RegisterApiEndpoint("TodoItem", deleteTodoItem, "DELETE",
 		Router.MiddlewareValidParams("ID"),

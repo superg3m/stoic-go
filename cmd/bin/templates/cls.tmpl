@@ -1,27 +1,22 @@
 package {{ .TableName }}
 
 import (
-	"github.com/jmoiron/sqlx"
 	"github.com/superg3m/stoic-go/Core/ORM"
-	 {{- if .RequireTimeInclude }}
-	 "time"
-	 {{- end }}
+    {{- if .RequireTimeInclude }}
+    "time"
+    {{- end }}
 )
 
 type {{ .TableName }} struct {
-   	DB *sqlx.DB `json:"-"`
-
    	{{- range .Columns }}
    	{{ .Name }} {{ .Type }} `db:"{{ .Name }}" json:"{{ .Name }}"`
    	{{- end }}
 }
 
-var DatabaseName = "{{ .DatabaseName }}"
+
 
 func New() *{{ .TableName }} {
 	ret := new({{ .TableName }})
-
-	ret.DB = ORM.GetInstance(DatabaseName)
 
     {{- range .Columns }}
     {{- if eq .Type "string" }}
@@ -69,7 +64,7 @@ func From{{ .Name }}({{ .Name }} {{ .Type }}) (*{{ $.TableName }}, []string) {
 {{- end }}
 
 func init() {
-	ORM.RegisterTableName(&{{ .TableName }}{})
+	ORM.RegisterTableName(&{{ .TableName }}{}, "{{ .DatabaseName }}")
 
     {{- range .Columns }}
     {{- if .StrFlags }}

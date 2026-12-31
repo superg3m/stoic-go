@@ -26,19 +26,19 @@ func (model *{{ .TableName }}) CanDelete() []string {
 }
 
 func (model *{{ .TableName }}) Create() ORM.CrudReturn {
-	return ORM.Create(model, model.DB)
+	return ORM.Create(model)
 }
 
 func (model *{{ .TableName }}) Read() ORM.CrudReturn {
-	return ORM.Read(model, model.DB)
+	return ORM.Read(model)
 }
 
 func (model *{{ .TableName }}) Update() ORM.CrudReturn {
-	return ORM.Update(model, model.DB)
+	return ORM.Update(model)
 }
 
 func (model *{{ .TableName }}) Delete() ORM.CrudReturn {
-	return ORM.Delete(model, model.DB)
+	return ORM.Delete(model)
 }
 
 func (model *{{ .TableName }}) SetCache() {
@@ -46,7 +46,7 @@ func (model *{{ .TableName }}) SetCache() {
 }
 
 func (model *{{ .TableName }}) GetCacheDiff() []string {
-	if cache.DB == nil {
+	if cache == nil {
 		cache = New()
 	}
 

@@ -11,11 +11,8 @@ type TodoItem struct {
 	Status  int    `db:"Status" json:"Status"`
 }
 
-var DatabaseName = "stoic"
-
 func New() *TodoItem {
 	ret := new(TodoItem)
-
 	ret.ID = 0
 	ret.OwnerID = 0
 	ret.Message = ""
@@ -37,12 +34,11 @@ func FromID(ID int) (*TodoItem, []string) {
 
 func AllFromOwnerID(OwnerID int) ([]*TodoItem, []string) {
 	sql := "SELECT * FROM TodoItem WHERE OwnerID = ?"
-	todos, errors := ORM.FetchAll[*TodoItem](sql, OwnerID)
-	return todos, errors
+	return ORM.FetchAll[*TodoItem](sql, OwnerID)
 }
 
 func init() {
-	ORM.RegisterTableName(&TodoItem{}, DatabaseName)
+	ORM.RegisterTableName(&TodoItem{}, "stoic")
 	ORM.RegisterTableColumn("ID", "ID", ORM.KEY|ORM.AUTO_INCREMENT)
 	ORM.RegisterTableColumn("OwnerID", "OwnerID")
 	ORM.RegisterTableColumn("Message", "Message", ORM.UPDATABLE)

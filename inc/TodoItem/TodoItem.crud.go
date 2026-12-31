@@ -1,28 +1,27 @@
 package TodoItem
 
 import (
-	"reflect"
-
 	"github.com/superg3m/stoic-go/Core/ORM"
+	"reflect"
 )
 
 func (model *TodoItem) CanCreate() []string {
-	var errors []string = nil
+    var errors []string = nil
 	return errors
 }
 
 func (model *TodoItem) CanRead() []string {
-	var errors []string = nil
+    var errors []string = nil
 	return errors
 }
 
 func (model *TodoItem) CanUpdate() []string {
-	var errors []string = nil
+    var errors []string = nil
 	return errors
 }
 
 func (model *TodoItem) CanDelete() []string {
-	var errors []string = nil
+    var errors []string = nil
 	return errors
 }
 
