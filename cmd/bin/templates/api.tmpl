@@ -65,28 +65,6 @@ func get{{ .TableName }}(request *Router.StoicRequest, response *Router.StoicRes
 func update{{ .TableName }}(request *Router.StoicRequest, response *Router.StoicResponse) {
     {{- range .PrimaryKeys }}
     {{- if eq .Type "string" }}
-    {{ .Name }} := request.GetStringParam("{{ .Name }}")
-    {{- else if eq .Type "int" }}
-    {{ .Name }} := request.GetIntParam("{{ .Name }}")
-    {{- else if eq .Type "bool" }}
-    {{ .Name }} := request.GetBoolParam("{{ .Name }}")
-    {{- else if eq .Type "float" }}
-    {{ .Name }} := request.GetFloatParam("{{ .Name }}")
-    {{- else if eq .Type "time.Time" }}
-    {{ .Name }}, _ := time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}"))
-    {{- else if eq .Type "*time.Time" }}
-    {{ .Name }}, _ := Utility.NewTime(time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}")))
-    {{- end }}
-    {{- end }}
-
-	entity, errors := {{ .TableName }}.From{{ .FromPrimaryKey }}({{ .PrimaryKeyArgs }})
-	if errors != nil {
-		response.AddErrors(errors, "Failed to get {{ .TableName }}")
-		return
-	}
-
-    {{- range .PrimaryKeys }}
-    {{- if eq .Type "string" }}
     entity.{{ .Name }} = request.GetStringParam("{{ .Name }}")
     {{- else if eq .Type "int" }}
     entity.{{ .Name }} = request.GetIntParam("{{ .Name }}")
@@ -94,6 +72,10 @@ func update{{ .TableName }}(request *Router.StoicRequest, response *Router.Stoic
     entity.{{ .Name }} = request.GetBoolParam("{{ .Name }}")
     {{- else if eq .Type "float" }}
     entity.{{ .Name }} = request.GetFloatParam("{{ .Name }}")
+    {{- else if eq .Type "time.Time" }}
+    entity.{{ .Name }}, _ = time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}"))
+    {{- else if eq .Type "*time.Time" }}
+    entity.{{ .Name }}, _ = Utility.NewTime(time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}")))
     {{- end }}
     {{- end }}
 
@@ -106,6 +88,32 @@ func update{{ .TableName }}(request *Router.StoicRequest, response *Router.Stoic
     entity.{{ .Name }} = request.GetBoolParam("{{ .Name }}")
     {{- else if eq .Type "float" }}
     entity.{{ .Name }} = request.GetFloatParam("{{ .Name }}")
+    {{- else if eq .Type "time.Time" }}
+    entity.{{ .Name }}, _ = time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}"))
+    {{- else if eq .Type "*time.Time" }}
+    entity.{{ .Name }}, _ = Utility.NewTime(time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}")))
+    {{- end }}
+    {{- end }}
+
+	entity, errors := {{ .TableName }}.From{{ .FromPrimaryKey }}({{ .PrimaryKeyArgs }})
+	if errors != nil {
+		response.AddErrors(errors, "Failed to get {{ .TableName }}")
+		return
+	}
+
+    {{- range .ColumnsWithoutAutoIncrement }}
+    {{- if eq .Type "string" }}
+    entity.{{ .Name }} = request.GetStringParam("{{ .Name }}")
+    {{- else if eq .Type "int" }}
+    entity.{{ .Name }} = request.GetIntParam("{{ .Name }}")
+    {{- else if eq .Type "bool" }}
+    entity.{{ .Name }} = request.GetBoolParam("{{ .Name }}")
+    {{- else if eq .Type "float" }}
+    entity.{{ .Name }} = request.GetFloatParam("{{ .Name }}")
+    {{- else if eq .Type "time.Time" }}
+    entity.{{ .Name }}, _ = time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}"))
+    {{- else if eq .Type "*time.Time" }}
+    entity.{{ .Name }}, _ = Utility.NewTime(time.Parse(time.RFC3339, request.GetStringParam("{{ .Name }}")))
     {{- end }}
     {{- end }}
 
